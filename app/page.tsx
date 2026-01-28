@@ -129,24 +129,24 @@ export default function Home() {
       {/* Content Layer */}
       <div className="relative z-10 w-full h-full flex flex-col">
         {/* Header with status indicators */}
-        <header className="flex items-center justify-between px-6 py-4 border-b border-cyan-400/10 bg-black/40 backdrop-blur">
+        <header className="flex items-center justify-between px-6 py-4 border-b border-primary/10 bg-background/40 backdrop-blur">
           <div className="flex items-center gap-3">
-            <div className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-            <h1 className="text-lg font-semibold text-white">Holographic AI</h1>
+            <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+            <h1 className="text-lg font-semibold text-foreground">Holographic AI</h1>
           </div>
 
-          <div className="flex items-center gap-4 text-xs font-mono text-gray-400">
+          <div className="flex items-center gap-4 text-xs font-mono text-muted-foreground">
             {isListening && (
-              <div className="flex items-center gap-2 px-3 py-1 bg-cyan-400/10 rounded border border-cyan-400/30">
-                <div className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+              <div className="flex items-center gap-2 px-3 py-1 bg-primary/10 rounded border border-primary/30">
+                <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
                 <span>Listening...</span>
               </div>
             )}
 
             {isProcessing && (
-              <div className="flex items-center gap-2 px-3 py-1 bg-purple-400/10 rounded border border-purple-400/30">
+              <div className="flex items-center gap-2 px-3 py-1 bg-chart-4/10 rounded border border-chart-4/30">
                 <div className="animate-spin">
-                  <div className="w-1.5 h-1.5 rounded-full bg-purple-400" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-chart-4" />
                 </div>
                 <span>Processing...</span>
               </div>
@@ -158,51 +158,51 @@ export default function Home() {
         <div className="flex-1 flex flex-col md:flex-row items-stretch justify-center gap-4 md:gap-6 p-4 md:p-6 overflow-hidden pb-24 md:pb-6">
           {/* Sidebar - Visible on md and up */}
           <div className="hidden md:flex flex-col gap-4 w-64 flex-shrink-0">
-            <div className="p-5 rounded-lg bg-slate-900/50 border border-cyan-400/20 backdrop-blur">
-              <h2 className="text-sm font-mono text-cyan-400 mb-3">
+            <div className="p-5 rounded-lg bg-card/50 border border-primary/20 backdrop-blur">
+              <h2 className="text-sm font-mono text-primary mb-3">
                 Configuration
               </h2>
-              <div className="space-y-2 text-xs text-gray-300">
+              <div className="space-y-2 text-xs text-secondary-foreground">
                 <div className="flex justify-between">
                   <span>Model:</span>
-                  <span className="text-cyan-400 text-right truncate">{llmModel}</span>
+                  <span className="text-primary text-right truncate">{llmModel}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Voice:</span>
-                  <span className="text-cyan-400">{voiceProvider}</span>
+                  <span className="text-primary">{voiceProvider}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Speed:</span>
-                  <span className="text-cyan-400">{speechSpeed.toFixed(1)}x</span>
+                  <span className="text-primary">{speechSpeed.toFixed(1)}x</span>
                 </div>
               </div>
             </div>
 
-            <div className="p-5 rounded-lg bg-slate-900/50 border border-cyan-400/20 backdrop-blur">
-              <h2 className="text-sm font-mono text-cyan-400 mb-3">Tips</h2>
-              <p className="text-xs text-gray-400 leading-relaxed">
+            <div className="p-5 rounded-lg bg-card/50 border border-primary/20 backdrop-blur">
+              <h2 className="text-sm font-mono text-primary mb-3">Tips</h2>
+              <p className="text-xs text-muted-foreground leading-relaxed">
                 Use the menu at the bottom to access microphone, voice settings, and knowledge base uploads.
               </p>
             </div>
           </div>
 
           {/* Avatar Display - Center */}
-          <div className="flex-1 min-h-96 md:min-h-0 rounded-lg overflow-hidden border border-cyan-400/20 bg-black/50 backdrop-blur flex items-center justify-center">
-            <div className="text-center text-gray-500 text-sm font-mono">
+          <div className="flex-1 min-h-96 md:min-h-0 rounded-lg overflow-hidden border border-primary/20 bg-background/50 backdrop-blur flex items-center justify-center">
+            <div className="text-center text-muted-foreground text-sm font-mono">
               Avatar Model Loading...
             </div>
           </div>
 
           {/* Conversation Panel - Right sidebar */}
           <div className="hidden md:flex flex-col gap-4 w-64 flex-shrink-0">
-            <div className="p-5 rounded-lg bg-slate-900/50 border border-cyan-400/20 backdrop-blur overflow-hidden flex flex-col h-full">
-              <h2 className="text-sm font-mono text-cyan-400 mb-3 flex-shrink-0">
+            <div className="p-5 rounded-lg bg-card/50 border border-primary/20 backdrop-blur overflow-hidden flex flex-col h-full">
+              <h2 className="text-sm font-mono text-primary mb-3 flex-shrink-0">
                 Chat
               </h2>
               <div className="flex-1 overflow-y-auto space-y-3 text-xs pr-2">
                 <div className="flex gap-3">
-                  <div className="w-2 h-2 rounded-full bg-cyan-400 flex-shrink-0 mt-1.5" />
-                  <p className="text-gray-300">
+                  <div className="w-2 h-2 rounded-full bg-primary flex-shrink-0 mt-1.5" />
+                  <p className="text-secondary-foreground">
                     Welcome to the holographic AI interface. Ask me anything!
                   </p>
                 </div>
@@ -211,7 +211,7 @@ export default function Home() {
 
             <button
               onClick={() => setIsSettingsOpen(true)}
-              className="px-4 py-2 text-xs font-mono bg-gradient-to-r from-cyan-400/20 to-purple-400/20 border border-cyan-400/30 rounded-lg text-cyan-400 hover:from-cyan-400/30 hover:to-purple-400/30 transition-colors flex-shrink-0"
+              className="px-4 py-2 text-xs font-mono bg-gradient-to-r from-primary/20 to-chart-4/20 border border-primary/30 rounded-lg text-primary hover:from-primary/30 hover:to-chart-4/30 transition-colors flex-shrink-0"
             >
               Settings →
             </button>

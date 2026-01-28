@@ -38,7 +38,7 @@ export function ControlMenu({ onSettingsOpen, onMicToggle }: ControlMenuProps) {
     <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3 sm:bottom-8 sm:right-8">
       {/* Badge with info */}
       <motion.div
-        className="px-3 py-1.5 bg-cyan-400/10 border border-cyan-400/30 rounded-full text-xs font-mono text-cyan-300"
+        className="px-3 py-1.5 bg-primary/10 border border-primary/30 rounded-full text-xs font-mono text-primary/80"
         animate={{ opacity: isExpanded ? 0 : 1 }}
         transition={{ duration: 0.2 }}
         pointerEvents={isExpanded ? 'none' : 'auto'}
@@ -61,8 +61,8 @@ export function ControlMenu({ onSettingsOpen, onMicToggle }: ControlMenuProps) {
                 key={idx}
                 className={`w-12 h-12 sm:w-14 sm:h-14 rounded-lg flex items-center justify-center transition-all border ${
                   item.label === 'Voice' && isMicActive
-                    ? 'bg-cyan-400/20 border-cyan-400 text-cyan-400'
-                    : 'bg-slate-900 border-slate-700 text-gray-400 hover:text-cyan-400 hover:border-cyan-400/50'
+                    ? 'bg-primary/20 border-primary text-primary'
+                    : 'bg-card border-border text-muted-foreground hover:text-primary hover:border-primary/50'
                 }`}
                 onClick={() => {
                   item.action();
@@ -87,8 +87,8 @@ export function ControlMenu({ onSettingsOpen, onMicToggle }: ControlMenuProps) {
       <motion.button
         className={`w-14 h-14 rounded-lg flex items-center justify-center font-semibold text-sm transition-all border-2 relative overflow-hidden ${
           isMicActive
-            ? 'bg-cyan-400 text-black border-cyan-400 hover:bg-cyan-500'
-            : 'bg-slate-900 text-cyan-400 border-cyan-400 hover:bg-slate-800'
+            ? 'bg-primary text-primary-foreground border-primary hover:bg-primary/90'
+            : 'bg-card text-primary border-primary hover:bg-card/80'
         }`}
         onClick={() => setIsExpanded(!isExpanded)}
         whileHover={{ scale: 1.05 }}
@@ -121,7 +121,7 @@ export function ControlMenu({ onSettingsOpen, onMicToggle }: ControlMenuProps) {
 
       {/* Settings button - always visible */}
       <motion.button
-        className="w-14 h-14 rounded-lg flex items-center justify-center font-semibold text-sm transition-all border-2 bg-slate-900 text-cyan-400 border-cyan-400 hover:bg-slate-800 hover:border-cyan-300"
+        className="w-14 h-14 rounded-lg flex items-center justify-center font-semibold text-sm transition-all border-2 bg-card text-primary border-primary hover:bg-card/80 hover:border-primary/80"
         onClick={onSettingsOpen}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}

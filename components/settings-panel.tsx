@@ -172,7 +172,7 @@ export function SettingsPanel({
         <>
           {/* Backdrop */}
           <motion.div
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm z-40"
+            className="fixed inset-0 bg-background/70 backdrop-blur-sm z-40"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -181,18 +181,18 @@ export function SettingsPanel({
 
           {/* Panel */}
           <motion.div
-            className="fixed inset-y-0 right-0 w-full max-w-md bg-slate-950 border-l border-cyan-400/30 z-50 overflow-y-auto"
+            className="fixed inset-y-0 right-0 w-full max-w-md bg-card border-l border-primary/30 z-50 overflow-y-auto"
             initial={{ x: 400 }}
             animate={{ x: 0 }}
             exit={{ x: 400 }}
             transition={{ type: 'spring', damping: 30, stiffness: 300 }}
           >
             {/* Header */}
-            <div className="sticky top-0 flex items-center justify-between p-6 border-b border-cyan-400/20 bg-slate-950/95 backdrop-blur">
-              <h2 className="text-lg font-semibold text-white">Advanced Settings</h2>
+            <div className="sticky top-0 flex items-center justify-between p-6 border-b border-primary/20 bg-card/95 backdrop-blur">
+              <h2 className="text-lg font-semibold text-foreground">Advanced Settings</h2>
               <button
                 onClick={onClose}
-                className="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-cyan-400 transition-colors"
+                className="w-8 h-8 flex items-center justify-center text-muted-foreground hover:text-primary transition-colors"
               >
                 <X size={20} />
               </button>
@@ -202,7 +202,7 @@ export function SettingsPanel({
             <div className="p-6 space-y-8">
               {/* LLM Selection */}
               <div>
-                <label className="block text-sm font-mono text-cyan-400 mb-3">
+                <label className="block text-sm font-mono text-primary mb-3">
                   LLM Model
                 </label>
                 <div className="space-y-2">
@@ -213,7 +213,7 @@ export function SettingsPanel({
                   ].map((option) => (
                     <label
                       key={option.value}
-                      className="flex items-center gap-3 p-3 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-400/50 cursor-pointer transition-colors"
+                      className="flex items-center gap-3 p-3 rounded-lg bg-secondary border border-border hover:border-primary/50 cursor-pointer transition-colors"
                     >
                       <input
                         type="radio"
@@ -221,16 +221,16 @@ export function SettingsPanel({
                         value={option.value}
                         checked={llmModel === option.value}
                         onChange={(e) => handleLlmModelChange(e.target.value)}
-                        className="w-4 h-4 accent-cyan-400"
+                        className="w-4 h-4 accent-primary"
                       />
-                      <span className="text-sm text-gray-300">{option.label}</span>
+                      <span className="text-sm text-secondary-foreground">{option.label}</span>
                     </label>
                   ))}
                 </div>
 
                 {llmModel === 'custom' && (
                   <motion.div
-                    className="mt-3 p-3 rounded-lg bg-slate-900 border border-slate-700"
+                    className="mt-3 p-3 rounded-lg bg-secondary border border-border"
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                   >
@@ -239,7 +239,7 @@ export function SettingsPanel({
                       placeholder="https://api.example.com/v1"
                       value={customEndpoint}
                       onChange={(e) => handleCustomEndpointChange(e.target.value)}
-                      className="w-full px-3 py-2 text-sm bg-slate-800 border border-slate-600 rounded text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400/50"
+                      className="w-full px-3 py-2 text-sm bg-input border border-border rounded text-foreground placeholder-muted-foreground focus:outline-none focus:border-primary/50"
                     />
                   </motion.div>
                 )}
@@ -247,7 +247,7 @@ export function SettingsPanel({
 
               {/* Voice Settings */}
               <div>
-                <label className="block text-sm font-mono text-cyan-400 mb-3">
+                <label className="block text-sm font-mono text-primary mb-3">
                   Voice Provider
                 </label>
                 <div className="space-y-2">
@@ -257,7 +257,7 @@ export function SettingsPanel({
                   ].map((option) => (
                     <label
                       key={option.value}
-                      className="flex items-center gap-3 p-3 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-400/50 cursor-pointer transition-colors"
+                      className="flex items-center gap-3 p-3 rounded-lg bg-secondary border border-border hover:border-primary/50 cursor-pointer transition-colors"
                     >
                       <input
                         type="radio"
@@ -265,9 +265,9 @@ export function SettingsPanel({
                         value={option.value}
                         checked={voiceProvider === option.value}
                         onChange={(e) => handleVoiceProviderChange(e.target.value)}
-                        className="w-4 h-4 accent-cyan-400"
+                        className="w-4 h-4 accent-primary"
                       />
-                      <span className="text-sm text-gray-300">{option.label}</span>
+                      <span className="text-sm text-secondary-foreground">{option.label}</span>
                     </label>
                   ))}
                 </div>
@@ -275,7 +275,7 @@ export function SettingsPanel({
 
               {/* Speech Speed Control */}
               <div>
-                <label className="block text-sm font-mono text-cyan-400 mb-3">
+                <label className="block text-sm font-mono text-primary mb-3">
                   Speech Speed: {speechSpeed.toFixed(1)}x
                 </label>
                 <input
@@ -285,9 +285,9 @@ export function SettingsPanel({
                   step="0.1"
                   value={speechSpeed}
                   onChange={(e) => handleSpeechSpeedChange(parseFloat(e.target.value))}
-                  className="w-full accent-cyan-400"
+                  className="w-full accent-primary"
                 />
-                <div className="flex justify-between text-xs text-gray-500 mt-2">
+                <div className="flex justify-between text-xs text-muted-foreground mt-2">
                   <span>0.5x</span>
                   <span>2.0x</span>
                 </div>
@@ -295,10 +295,10 @@ export function SettingsPanel({
 
               {/* PersonaPlex Voice Cloning */}
               <div>
-                <label className="block text-sm font-mono text-cyan-400 mb-3">
+                <label className="block text-sm font-mono text-primary mb-3">
                   Voice Prompt (Cloning)
                 </label>
-                <p className="text-xs text-gray-500 mb-2">
+                <p className="text-xs text-muted-foreground mb-2">
                   Upload a 3-second audio clip to clone your voice for PersonaPlex
                 </p>
                 <div
@@ -319,13 +319,13 @@ export function SettingsPanel({
                   }}
                   className={`p-4 rounded-lg border-2 border-dashed transition-colors ${
                     isDragging
-                      ? 'bg-cyan-400/10 border-cyan-400'
-                      : 'bg-slate-900 border-slate-700 hover:border-cyan-400/50'
+                      ? 'bg-primary/10 border-primary'
+                      : 'bg-secondary border-border hover:border-primary/50'
                   }`}
                 >
                   <div className="flex flex-col items-center gap-2 text-center">
-                    <Upload size={16} className="text-cyan-400" />
-                    <p className="text-xs text-gray-300">Drag audio or click to browse</p>
+                    <Upload size={16} className="text-primary" />
+                    <p className="text-xs text-secondary-foreground">Drag audio or click to browse</p>
                     <input
                       type="file"
                       accept="audio/*"
@@ -341,14 +341,14 @@ export function SettingsPanel({
                     />
                     <label
                       htmlFor="voice-prompt-input"
-                      className="text-xs font-mono bg-cyan-400/10 text-cyan-400 px-2 py-1 rounded border border-cyan-400/30 hover:bg-cyan-400/20 cursor-pointer transition-colors"
+                      className="text-xs font-mono bg-primary/10 text-primary px-2 py-1 rounded border border-primary/30 hover:bg-primary/20 cursor-pointer transition-colors"
                     >
                       Choose File
                     </label>
                   </div>
                 </div>
                 {voicePromptFile && (
-                  <p className="text-xs text-green-400 mt-2">
+                  <p className="text-xs text-chart-3 mt-2">
                     ✓ Voice prompt loaded: {voicePromptFile.name}
                   </p>
                 )}
@@ -356,10 +356,10 @@ export function SettingsPanel({
 
               {/* PersonaPlex Role Prompt */}
               <div>
-                <label className="block text-sm font-mono text-cyan-400 mb-3">
+                <label className="block text-sm font-mono text-primary mb-3">
                   Role Prompt (Conditioning)
                 </label>
-                <p className="text-xs text-gray-500 mb-2">
+                <p className="text-xs text-muted-foreground mb-2">
                   Define the character's background and personality
                 </p>
                 <textarea
@@ -369,13 +369,13 @@ export function SettingsPanel({
                     onRolePromptChange?.(e.target.value);
                   }}
                   placeholder="e.g., You are a friendly AI assistant with a curious personality who asks thoughtful questions..."
-                  className="w-full px-3 py-2 text-xs bg-slate-800 border border-slate-600 rounded text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400/50 resize-none h-24"
+                  className="w-full px-3 py-2 text-xs bg-input border border-border rounded text-foreground placeholder-muted-foreground focus:outline-none focus:border-primary/50 resize-none h-24"
                 />
               </div>
 
               {/* Knowledge Base Upload */}
               <div>
-                <label className="block text-sm font-mono text-cyan-400 mb-3">
+                <label className="block text-sm font-mono text-primary mb-3">
                   Knowledge Base (RAG)
                 </label>
 
@@ -386,25 +386,25 @@ export function SettingsPanel({
                   onDrop={handleDrop}
                   className={`p-6 rounded-lg border-2 border-dashed transition-colors ${
                     isDragging
-                      ? 'bg-cyan-400/10 border-cyan-400'
-                      : 'bg-slate-900 border-slate-700 hover:border-cyan-400/50'
+                      ? 'bg-primary/10 border-primary'
+                      : 'bg-secondary border-border hover:border-primary/50'
                   } ${isUploading ? 'opacity-50 pointer-events-none' : ''}`}
                 >
                   <div className="flex flex-col items-center gap-2 text-center">
                     {isUploading ? (
                       <>
                         <div className="animate-spin">
-                          <Upload size={20} className="text-cyan-400" />
+                          <Upload size={20} className="text-primary" />
                         </div>
-                        <p className="text-sm text-gray-300">Uploading files...</p>
+                        <p className="text-sm text-secondary-foreground">Uploading files...</p>
                       </>
                     ) : (
                       <>
-                        <Upload size={20} className="text-cyan-400" />
-                        <p className="text-sm text-gray-300">
+                        <Upload size={20} className="text-primary" />
+                        <p className="text-sm text-secondary-foreground">
                           Drag & drop your files here
                         </p>
-                        <p className="text-xs text-gray-500">or click to browse</p>
+                        <p className="text-xs text-muted-foreground">or click to browse</p>
                       </>
                     )}
                     <input
@@ -419,7 +419,7 @@ export function SettingsPanel({
                     {!isUploading && (
                       <label
                         htmlFor="file-input"
-                        className="mt-2 px-3 py-1.5 text-xs font-mono bg-cyan-400/10 text-cyan-400 rounded border border-cyan-400/30 hover:bg-cyan-400/20 cursor-pointer transition-colors"
+                        className="mt-2 px-3 py-1.5 text-xs font-mono bg-primary/10 text-primary rounded border border-primary/30 hover:bg-primary/20 cursor-pointer transition-colors"
                       >
                         Browse Files
                       </label>
@@ -428,7 +428,7 @@ export function SettingsPanel({
                 </div>
 
                 {/* File format info */}
-                <p className="mt-2 text-xs text-gray-500">
+                <p className="mt-2 text-xs text-muted-foreground">
                   Supported: PDF, TXT, DOC, DOCX (max 10MB each)
                 </p>
 
@@ -439,11 +439,11 @@ export function SettingsPanel({
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                   >
-                    <p className="text-xs text-gray-500">Knowledge Base Files:</p>
+                    <p className="text-xs text-muted-foreground">Knowledge Base Files:</p>
                     {uploadedFiles.map((file, idx) => (
                       <motion.div
                         key={idx}
-                        className="flex items-center justify-between p-3 rounded bg-slate-900 border border-slate-700"
+                        className="flex items-center justify-between p-3 rounded bg-secondary border border-border"
                         initial={{ opacity: 0, x: -10 }}
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: 10 }}
@@ -451,22 +451,22 @@ export function SettingsPanel({
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2">
                             {file.status === 'uploading' && (
-                              <div className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
+                              <div className="w-2 h-2 rounded-full bg-chart-4 animate-pulse" />
                             )}
                             {file.status === 'processing' && (
-                              <div className="w-2 h-2 rounded-full bg-yellow-400 animate-pulse" />
+                              <div className="w-2 h-2 rounded-full bg-chart-5 animate-pulse" />
                             )}
                             {file.status === 'complete' && (
-                              <div className="w-2 h-2 rounded-full bg-green-400" />
+                              <div className="w-2 h-2 rounded-full bg-chart-3" />
                             )}
                             {file.status === 'error' && (
-                              <div className="w-2 h-2 rounded-full bg-red-400" />
+                              <div className="w-2 h-2 rounded-full bg-destructive" />
                             )}
-                            <span className="text-xs text-gray-300 truncate font-mono">
+                            <span className="text-xs text-secondary-foreground truncate font-mono">
                               {file.name}
                             </span>
                           </div>
-                          <p className="text-xs text-gray-500 mt-1">
+                          <p className="text-xs text-muted-foreground mt-1">
                             {(file.size / 1024).toFixed(1)}KB • {file.status}
                           </p>
                         </div>
@@ -477,7 +477,7 @@ export function SettingsPanel({
                                 prev.filter((_, i) => i !== idx)
                               )
                             }
-                            className="flex-shrink-0 ml-2 text-gray-500 hover:text-cyan-400 transition-colors"
+                            className="flex-shrink-0 ml-2 text-muted-foreground hover:text-primary transition-colors"
                           >
                             <X size={16} />
                           </button>
@@ -489,7 +489,7 @@ export function SettingsPanel({
               </div>
 
               {/* WebSocket Status */}
-              <div className="p-3 rounded-lg bg-slate-900 border border-slate-700">
+              <div className="p-3 rounded-lg bg-secondary border border-border">
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
                   <span className="text-xs text-gray-300 font-mono">

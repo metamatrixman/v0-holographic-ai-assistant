@@ -28,9 +28,22 @@ export function AvatarScene({ onInitialize, isListening = false, isSpeaking = fa
     if (!containerRef.current) return;
 
     try {
+      // Get design tokens from CSS variables
+      const cssVariables = getComputedStyle(document.documentElement);
+      const primaryColor = cssVariables.getPropertyValue('--primary').trim() || '#00d9ff';
+      const accentColor = cssVariables.getPropertyValue('--chart-2').trim() || '#ff006e';
+      const backgroundColor = cssVariables.getPropertyValue('--background').trim() || '#000000';
+      const foregroundColor = cssVariables.getPropertyValue('--foreground').trim() || '#ffffff';
+
+      // Convert hex to THREE.Color
+      const primaryThreeColor = new THREE.Color(primaryColor);
+      const accentThreeColor = new THREE.Color(accentColor);
+      const bgThreeColor = new THREE.Color(backgroundColor);
+      const fgThreeColor = new THREE.Color(foregroundColor);
+
       // Initialize Three.js scene
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x000000); // Pure black for Pepper's Ghost
+      scene.background = bgThreeColor; // Pure black for Pepper's Ghost
       sceneRef.current = scene;
 
       // Camera setup
@@ -46,20 +59,20 @@ export function AvatarScene({ onInitialize, isListening = false, isSpeaking = fa
       // Renderer setup
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setSize(containerRef.current.clientWidth, containerRef.current.clientHeight);
-      renderer.setClearColor(0x000000, 1);
+      renderer.setClearColor(bgThreeColor, 1);
       containerRef.current.appendChild(renderer.domElement);
       rendererRef.current = renderer;
 
       // Lighting setup for holographic effect
-      const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+      const ambientLight = new THREE.AmbientLight(fgThreeColor, 0.6);
       scene.add(ambientLight);
 
-      // Key lights for holographic effect
-      const keyLight = new THREE.DirectionalLight(0x00d9ff, 1.2);
+      // Key lights for holographic effect (using design tokens)
+      const keyLight = new THREE.DirectionalLight(primaryThreeColor, 1.2);
       keyLight.position.set(5, 5, 5);
       scene.add(keyLight);
 
-      const rimLight = new THREE.DirectionalLight(0xff006e, 0.8);
+      const rimLight = new THREE.DirectionalLight(accentThreeColor, 0.8);
       rimLight.position.set(-5, 3, -5);
       scene.add(rimLight);
 
@@ -67,11 +80,16 @@ export function AvatarScene({ onInitialize, isListening = false, isSpeaking = fa
       const createProceduralAvatar = () => {
         const avatar = new THREE.Group();
 
+        // Define skin and secondary colors for avatar
+        const skinColor = new THREE.Color(0xffdbac); // Warm skin tone
+        const eyeColor = new THREE.Color(0x0066ff); // Blue eyes
+        const bodyColor = new THREE.Color(0x1a1a2e); // Dark body (from secondary token)
+
         // Head (sphere)
         const headGeometry = new THREE.SphereGeometry(0.4, 32, 32);
         const headMaterial = new THREE.MeshStandardMaterial({
-          color: 0xffdbac,
-          emissive: 0x00d9ff,
+          color: skinColor,
+          emissive: primaryThreeColor,
           emissiveIntensity: 0.2,
           roughness: 0.3,
           metalness: 0.1,
@@ -83,8 +101,8 @@ export function AvatarScene({ onInitialize, isListening = false, isSpeaking = fa
         // Eyes
         const eyeGeometry = new THREE.SphereGeometry(0.1, 16, 16);
         const eyeMaterial = new THREE.MeshStandardMaterial({
-          color: 0x0066ff,
-          emissive: 0x00d9ff,
+          color: eyeColor,
+          emissive: primaryThreeColor,
           emissiveIntensity: 0.4,
         });
         const leftEye = new THREE.Mesh(eyeGeometry, eyeMaterial);
@@ -98,8 +116,8 @@ export function AvatarScene({ onInitialize, isListening = false, isSpeaking = fa
         // Mouth (torus for lip-sync)
         const mouthGeometry = new THREE.TorusGeometry(0.15, 0.04, 16, 32);
         const mouthMaterial = new THREE.MeshStandardMaterial({
-          color: 0xff006e,
-          emissive: 0xff006e,
+          color: accentThreeColor,
+          emissive: accentThreeColor,
           emissiveIntensity: 0.3,
         });
         const mouth = new THREE.Mesh(mouthGeometry, mouthMaterial);
@@ -110,8 +128,8 @@ export function AvatarScene({ onInitialize, isListening = false, isSpeaking = fa
         // Neck
         const neckGeometry = new THREE.CylinderGeometry(0.2, 0.25, 0.4, 16);
         const neckMaterial = new THREE.MeshStandardMaterial({
-          color: 0xffdbac,
-          emissive: 0x00d9ff,
+          color: skinColor,
+          emissive: primaryThreeColor,
           emissiveIntensity: 0.1,
         });
         const neck = new THREE.Mesh(neckGeometry, neckMaterial);
@@ -121,8 +139,8 @@ export function AvatarScene({ onInitialize, isListening = false, isSpeaking = fa
         // Body (capsule shape)
         const bodyGeometry = new THREE.CylinderGeometry(0.3, 0.25, 0.8, 16);
         const bodyMaterial = new THREE.MeshStandardMaterial({
-          color: 0x1a1a2e,
-          emissive: 0x00d9ff,
+          color: bodyColor,
+          emissive: primaryThreeColor,
           emissiveIntensity: 0.15,
           roughness: 0.4,
         });
