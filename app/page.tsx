@@ -4,19 +4,25 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { AvatarScene } from '@/components/avatar-scene';
 import { ControlMenu } from '@/components/control-menu';
 import { SettingsPanel } from '@/components/settings-panel';
+import { AvatarCustomizationPanel } from '@/components/avatar-customization-panel';
 import { useAiAssistant, type LLMModel, type VoiceProvider } from '@/hooks/use-ai-assistant';
 import { useFullDuplexAudio } from '@/hooks/use-full-duplex-audio';
 import { usePersonaPlex } from '@/hooks/use-persona-plex';
+import { useAvatarModelManager } from '@/hooks/use-avatar-model-manager';
 
 export default function Home() {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isAvatarCustomizationOpen, setIsAvatarCustomizationOpen] = useState(false);
   const [llmModel, setLlmModel] = useState<LLMModel>('gemini-2.0-flash');
   const [voiceProvider, setVoiceProvider] = useState<VoiceProvider>('google');
   const [speechSpeed, setSpeechSpeed] = useState(1);
   const [customEndpoint, setCustomEndpoint] = useState('');
   const [voicePrompt, setVoicePrompt] = useState<Blob | null>(null);
   const [rolePrompt, setRolePrompt] = useState('');
+  const [selectedAvatarModel, setSelectedAvatarModel] = useState('three-avatar');
   const wsRef = useRef<WebSocket | null>(null);
+
+  const avatarModelManager = useAvatarModelManager();
 
   // Initialize PersonaPlex with voice and role prompts
   const {
@@ -222,6 +228,7 @@ export default function Home() {
       {/* Control Menu */}
       <ControlMenu
         onSettingsOpen={() => setIsSettingsOpen(true)}
+        onAvatarCustomizationOpen={() => setIsAvatarCustomizationOpen(true)}
         onMicToggle={() => {
           if (isStreaming) {
             stopStreaming();
@@ -250,6 +257,25 @@ export default function Home() {
         onRolePromptChange={(text) => {
           setRolePrompt(text);
           updateRolePrompt(text);
+        }}
+      />
+
+      {/* Avatar Customization Panel */}
+      <AvatarCustomizationPanel
+        isOpen={isAvatarCustomizationOpen}
+        onClose={() => setIsAvatarCustomizationOpen(false)}
+        onModelChange={(modelId) => {
+          console.log('[v0] Avatar model changed to:', modelId);
+          setSelectedAvatarModel(modelId);
+        }}
+        onAppearanceChange={(settings) => {
+          console.log('[v0] Avatar appearance updated:', settings);
+        }}
+        onAnimationChange={(settings) => {
+          console.log('[v0] Avatar animation updated:', settings);
+        }}
+        onBehaviorChange={(settings) => {
+          console.log('[v0] Avatar behavior updated:', settings);
         }}
       />
     </main>

@@ -10,15 +10,17 @@ import {
   Volume2,
   Zap,
   X,
+  Smile,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface ControlMenuProps {
   onSettingsOpen: () => void;
+  onAvatarCustomizationOpen: () => void;
   onMicToggle: () => void;
 }
 
-export function ControlMenu({ onSettingsOpen, onMicToggle }: ControlMenuProps) {
+export function ControlMenu({ onSettingsOpen, onAvatarCustomizationOpen, onMicToggle }: ControlMenuProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [isMicActive, setIsMicActive] = useState(false);
 
@@ -29,6 +31,7 @@ export function ControlMenu({ onSettingsOpen, onMicToggle }: ControlMenuProps) {
 
   const menuItems = [
     { icon: Mic, label: 'Voice', action: handleMicToggle },
+    { icon: Smile, label: 'Avatar', action: onAvatarCustomizationOpen },
     { icon: Volume2, label: 'Audio', action: () => console.log('[v0] Audio settings clicked') },
     { icon: FileText, label: 'Knowledge Base', action: () => console.log('[v0] Knowledge base clicked') },
     { icon: Settings, label: 'Settings', action: onSettingsOpen },
