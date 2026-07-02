@@ -1,13 +1,16 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Plus, Trash2, Play, Pause, MessageSquare, Settings, Zap, Users, BarChart3, BookOpen } from 'lucide-react';
+import { Plus, Trash2, Play, Pause, MessageSquare, Settings, Zap, Users, BarChart3, BookOpen, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAgentManager } from '@/hooks/use-agent-manager';
 import { AgentConfig } from '@/lib/agent-engine';
 import { alwaysOnExecutor } from '@/lib/always-on-executor';
 import { multiAgentOrchestrator } from '@/lib/multi-agent-orchestration';
 import { skillsSystem } from '@/lib/skills-system';
+import { agentTemplatesLibrary, AgentTemplate, TemplateCustomization } from '@/lib/agent-templates';
+import { TemplateSelectorModal } from './template-selector-modal';
+import { TemplateCustomizer } from './template-customizer';
 
 interface CreationStep {
   name: string;
@@ -30,6 +33,9 @@ export function AgentHub() {
   const [alwaysOnAgents, setAlwaysOnAgents] = useState<Set<string>>(new Set());
   const [teamExecutions, setTeamExecutions] = useState<Map<string, unknown>>(new Map());
   const [agentSkills, setAgentSkills] = useState<Map<string, unknown>>(new Map());
+  const [showTemplateSelector, setShowTemplateSelector] = useState(false);
+  const [selectedTemplate, setSelectedTemplate] = useState<AgentTemplate | null>(null);
+  const [showTemplateCustomizer, setShowTemplateCustomizer] = useState(false);
 
   // Load agent skills on mount
   useEffect(() => {
@@ -70,6 +76,28 @@ export function AgentHub() {
         heartbeatTimeout: 300000,
       });
       setAlwaysOnAgents((prev) => new Set(prev).add(agentId));
+    }
+  };
+
+  const handleSelectTemplate = (template: AgentTemplate) => {
+    setSelectedTemplate(template);
+    setShowTemplateSelector(false);
+    setShowTemplateCustomizer(true);
+  };
+
+  const handleCustomizeTemplate = async (customization: TemplateCustomization) => {
+    try {
+      if (!selectedTemplate) return;
+
+      const newAgent = agentTemplatesLibrary.createAgentFromTemplate(selectedTemplate, customization);
+      await createAgent(newAgent);
+      
+      setShowTemplateCustomizer(false);
+      setSelectedTemplate(null);
+      setCreationStep({});
+      setIsCreating(false);
+    } catch (error) {
+      console.error('[v0] Error creating agent from template:', error);
     }
   };
 
@@ -119,13 +147,22 @@ export function AgentHub() {
             <h2 className="text-2xl font-bold text-white font-mono">Advanced Agent Hub</h2>
             <p className="text-xs text-gray-400 mt-1">Multi-agent orchestration, always-on execution, and skills management</p>
           </div>
-          <button
-            onClick={() => setIsCreating(true)}
-            className="flex items-center gap-2 px-4 py-2 bg-cyan-400/20 border border-cyan-400/50 text-cyan-300 rounded-lg hover:bg-cyan-400/30 transition-colors"
-          >
-            <Plus size={16} />
-            New Agent
-          </button>
+          <div className="flex gap-2">
+            <button
+              onClick={() => setShowTemplateSelector(true)}
+              className="flex items-center gap-2 px-4 py-2 bg-purple-400/20 border border-purple-400/50 text-purple-300 rounded-lg hover:bg-purple-400/30 transition-colors"
+            >
+              <Sparkles size={16} />
+              Use Template
+            </button>
+            <button
+              onClick={() => setIsCreating(true)}
+              className="flex items-center gap-2 px-4 py-2 bg-cyan-400/20 border border-cyan-400/50 text-cyan-300 rounded-lg hover:bg-cyan-400/30 transition-colors"
+            >
+              <Plus size={16} />
+              New Agent
+            </button>
+          </div>
         </div>
 
         {/* Tab Navigation */}
@@ -523,6 +560,26 @@ export function AgentHub() {
         >
           {error}
         </motion.div>
+      )}
+
+      {/* Template Selector Modal */}
+      <TemplateSelectorModal
+        isOpen={showTemplateSelector}
+        onClose={() => setShowTemplateSelector(false)}
+        onSelectTemplate={handleSelectTemplate}
+      />
+
+      {/* Template Customizer Modal */}
+      {selectedTemplate && (
+        <TemplateCustomizer
+          template={selectedTemplate}
+          onCustomize={handleCustomizeTemplate}
+          onCancel={() => {
+            setShowTemplateCustomizer(false);
+            setSelectedTemplate(null);
+            setShowTemplateSelector(true);
+          }}
+        />
       )}
     </div>
   );

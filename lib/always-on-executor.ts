@@ -285,7 +285,7 @@ class AlwaysOnExecutor {
   }
 
   /**
-   * Parse simple interval expression (e.g., "*/5 * * * *" for every 5 minutes)
+   * Parse simple interval expression (e.g., cron pattern for every 5 minutes)
    */
   private parseInterval(cron: string): number {
     // Simplified parsing - in production use a proper cron parser
